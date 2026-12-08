@@ -1,0 +1,20 @@
+{
+  "selected_numeric_features": [
+    "word_count",
+    "char_length",
+    "exclamation_count",
+    "caps_ratio",
+    "question_count",
+    "digit_count",
+    "caps_word_count",
+    "avg_word_len",
+    "unique_word_ratio",
+    "hype_word_count",
+    "exclam_per_word"
+  ],
+  "class_names": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ]
+}

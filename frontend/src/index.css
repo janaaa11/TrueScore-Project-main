@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TrueScore design system
+   One place for colours, type and the small animations the components use.
+   Tailwind v4 turns every --color-* token below into utilities, so you can
+   write text-ink, text-muted, bg-surface-2, border-line, bg-accent, etc.
+   ========================================================================== */
+
+@theme {
+  /* Text */
+  --color-ink: #f4f4f6;
+  --color-muted: #b9b9c1;
+  --color-faint: #9a9aa3;
+
+  /* Surfaces and lines (translucent so they sit on any background) */
+  --color-surface: rgba(255, 255, 255, 0.045);
+  --color-surface-2: rgba(255, 255, 255, 0.075);
+  --color-hover: rgba(255, 255, 255, 0.07);
+  --color-field: rgba(0, 0, 0, 0.3);
+  --color-popover: #26262a;
+  --color-line: rgba(255, 255, 255, 0.10);
+  --color-line-strong: rgba(255, 255, 255, 0.20);
+
+  /* Brand */
+  --color-accent: #c5cbf6;
+  --color-accent-strong: #dfe2ff;
+  --color-on-accent: #1c1c1f;
+  --color-highlight: #f2b97b;
+
+  /* Status */
+  --color-danger: #fca5a5;
+  --color-success: #6ee7b7;
+
+  --font-sans: "Urbanist", system-ui, sans-serif;
+  --font-display: "Gilda Display", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --page: #1c1c1f;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark; /* native date pickers, scrollbars and selects follow the dark theme */
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    background: var(--page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--color-ink);
+    min-height: 100vh;
+  }
+
+  /* Soft glow that stays put while the page scrolls */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 85% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 70%),
+      radial-gradient(50% 40% at 0% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 70%),
+      var(--page);
+  }
+
+  ::selection {
+    background: rgba(197, 203, 246, 0.35);
+    color: #fff;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  a, button, [role="button"], summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: var(--color-ink);
+    background-color: var(--color-field);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(197, 203, 246, 0.22);
+  }
+  ::placeholder {
+    color: var(--color-faint);
+    opacity: 1;
+  }
+  select option {
+    background: var(--color-popover);
+    color: var(--color-ink);
+  }
+  input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  input[type="file"]::file-selector-button:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+
+  mark {
+    color: var(--color-ink);
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .font-serif-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Glass card used for every panel in the app */
+  .editorial-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.035) 100%);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    color: var(--color-ink);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 24px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: -60px;
+    z-index: 10000;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    font-size: 14px;
+    transition: top 0.2s var(--out);
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  /* Navbar link with a wipe underline; the current page keeps it */
+  .nav-wipe-link {
+    position: relative;
+    padding-block: 6px;
+  }
+  .nav-wipe-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.45s var(--ease);
+  }
+  .nav-wipe-link:hover::after,
+  .nav-wipe-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Product card */
+  .ts-product-card {
+    border-radius: 14px;
+    border: 1px solid rgba(197, 203, 246, 0.12);
+    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+  }
+  .ts-product-card:hover {
+    box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(197, 203, 246, 0.35);
+  }
+  .ts-card-img {
+    transition: transform 0.6s var(--out);
+  }
+  .ts-product-card:hover .ts-card-img {
+    transform: scale(1.06); /* the image already has -translate-y-4 via Tailwind */
+  }
+
+  /* "Watch suspicious reviews lose weight" demo list */
+  .fade-list li {
+    transition: opacity 0.6s var(--out), filter 0.6s var(--out);
+  }
+  .fade-list.weighted li.suspicious {
+    opacity: 0.3;
+    filter: saturate(0.3);
+  }
+
+  /* Hero headline: each word rises out of a mask, text looks like frosted metal */
+  .hero-title-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+  }
+  .hero-title-word {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    background: linear-gradient(180deg, #ffffff 0%, #ece8fb 48%, #b6b0d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 8px 28px rgba(20, 10, 44, 0.35));
+  }
+  .hero-word-rise {
+    animation: word-rise 1.1s var(--out) both;
+  }
+
+  /* Two slowly drifting cloud layers (the parent leaves 4% of slack on each side) */
+  .cloud-back {
+    animation: cloud-drift-a 38s ease-in-out infinite alternate;
+  }
+  .cloud-front {
+    animation: cloud-drift-b 26s ease-in-out infinite alternate;
+  }
+
+  .popover-drop {
+    animation: popover-drop 0.22s var(--out) both;
+    transform-origin: top center;
+  }
+
+  .heart-pop {
+    animation: heart-pop 0.38s var(--out);
+  }
+
+  /* Product page content fades up one block after another (delay comes inline) */
+  .detail-stagger {
+    animation: fade-up 0.7s var(--out) both;
+  }
+}
+
+/* Hide the native cursor only when the custom one is running; keep the I-beam for typing */
+body.has-custom-cursor,
+body.has-custom-cursor * {
+  cursor: none;
+}
+body.has-custom-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.has-custom-cursor textarea {
+  cursor: text;
+}
+body.has-custom-cursor input[type="file"],
+body.has-custom-cursor input[type="file"]::file-selector-button {
+  cursor: pointer;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes word-rise {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popover-drop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes heart-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes cloud-drift-a {
+  from { transform: translate3d(-2.5%, 0, 0); }
+  to   { transform: translate3d(2.5%, 0, 0); }
+}
+@keyframes cloud-drift-b {
+  from { transform: translate3d(2.5%, 0, 0); }
+  to   { transform: translate3d(-2.5%, 0, 0); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-word-rise { animation: none; }
+}

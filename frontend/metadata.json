@@ -1,0 +1,8 @@
+{
+  "name": "TrueScore",
+  "description": "Trustworthy product review analytics and weighted TrueScore explorer with cinematic sunset-peach editorial design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

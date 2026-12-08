@@ -1,0 +1,34 @@
+{
+  "selected_numeric_features": [
+    "word_count",
+    "char_length",
+    "exclamation_count",
+    "caps_ratio",
+    "question_count",
+    "digit_count",
+    "caps_word_count",
+    "avg_word_len",
+    "unique_word_ratio",
+    "hype_word_count",
+    "exclam_per_word",
+    "review_rating",
+    "number_of_photos",
+    "has_title",
+    "title_word_count"
+  ],
+  "weights": {
+    "lr": 0.5,
+    "tree": 0.5
+  },
+  "tree_model_file": "fake_risk_final_lgbm.joblib",
+  "optimal_threshold": 0.7,
+  "final_holdout_metrics": {
+    "Selected_Model": "Hybrid LR+LGBM (0.5 / 0.5)",
+    "Threshold": 0.7,
+    "Holdout_Accuracy": 0.9505,
+    "Holdout_Precision": 0.8171,
+    "Holdout_Recall": 0.871,
+    "Holdout_F1": 0.8432,
+    "Holdout_ROC_AUC": 0.96
+  }
+}
